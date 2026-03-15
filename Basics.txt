@@ -1,0 +1,145 @@
+1. Large Language Model (LLM):
+   A neural network that is trained to predict the next term of an input sequence.
+
+   Ex:      input                       output
+        "All the Glitters" -> LLM -> "Is not gold"
+    **Core job of the LLM  is to understand the human language so that it will understand and do its job well.
+
+2. Tokenization:
+   Tokenization is a process of splitting the incoming sentence into a tokens.
+   Tokens helps to find the smallest terms that used to find the meaning.
+   Ex : Input          : "All the Glitters"
+        Output/ Tokens : "All","the","Glitt", "ers"
+        "ers", "ing" are the tokens we used in our normal human language.. so Model will understand with these tokens
+        that the word mentioned before this is a action doing by someone who mentioned in the sentence.
+
+3. Vectors:
+    Vectors is used to find what meaning has to be derived.
+    The mapping of a word in a n-dimensional space such that similar meaning words forms a cluster and 
+    opposite meaning words forms another cluster is called Vectorization.
+    End Result of the Vector is : They will know the meaning of the tokens and now they can construct sentences effectively.
+
+4. Attention:
+   Mechanism of adding context with the help of nearby words.
+   Suppose you have sentences like: "Tasty Apple", "Apple's Revenue", "Apple of my eye"
+   Here in each sentence, Apple has different meaning.
+   The exact meaning will get by the nearby words by making some context.
+
+**Above methods are used by LLM to process Input.
+
+5. Self Supervised Learning:
+    The model can able to learn by itself even if a part of input is null, due to inherit structure in the tokens and it will expect the output.
+    Without human intervention: like Supervised learning.
+
+6. Transformer:
+    LLM will predict the next word of the input. Even the transformer do the same but by using different algorithm.
+    
+    Input Tokens -> Transformer -> Output Tokens
+    Internally transormer works as below
+                    
+    Input Tokens -> |    AttentionBlock   -> FFNN (feed Forward neural network) ---> Output tokens --
+                                                                                                     |
+                               <----------------------------------------------------------------------
+                               |
+                        Attention Block  -> FFNN (feed Forward neural network) - > Output Tokens
+
+    There will be 20 Layers.(Each layer it will find inner context of the sentence)
+
+    Today's chatpt will use 100 layers.
+
+    Transformer is like engine.. and LLM is a car.
+
+7. Fine Tuning:
+    Trained to predict the next token for an input sequence.
+    For example: The output token should not be always a general term
+    If you give the medical input terms the output should give you the medical output term.
+    if you give the financial input terms the output should give you the same field output term.
+
+    FineTuning will force the model to take the input and give the answers as expected.
+
+
+8. Few Shot Prompting:
+    Example in Prompt.
+    zero-shot prompting, which requires no examples, or one-shot prompting, 
+    which relies on a single example, few-shot prompting uses multiple examples to improve accuracy and adaptability.
+    This technique also supports getting the pre-defined output format by guiding the model through specific examples, 
+    ensuring consistency and accuracy in the desired structure.
+
+
+9. Retrieval Augmented Generation(RAG):
+    Customer
+    | hit server with a query
+    |
+    Server -> Input(customer query)            -> LLM -> High Quality Response.
+        -> company Policies Specific Docs
+
+    Docs can be stored in Vector DB/Graph DB/ Memory.
+    Gives you more and more context and generates the response.
+
+
+10. Vector Database:
+    When you get the query from user and you will find the doc which has simillar meaning with the user query and 
+    give you similar context.
+
+    Will store those databases in the Vector database which helps to find the relevant document easily.
+
+
+    Ex: User Rating: I am upset with your order.. expecting you to improve.
+        Company don't have documents has words with upset. but have a low rating and user drop off files which are relvant (similar docs)
+
+    Vector DB is a database where you will store the docs and read easily.
+
+11. Model Context Protocol:
+    A Protocol used to transfer the context into a model.
+
+                                passes Query
+    user query -> MCP Client --------------------------------> LLM
+                       |     <--------------------------------
+                       |    need to connect to an external client                
+                       |
+                       --------->  MCP server (Indigo) here msp server is a wrapper for DB
+                       --------->  MCP server (AIR India)
+
+
+12. Context Engineering:
+    combination of few shot prompting, RAG, MCP
+
+    challenges: 1. User Preferences
+                2. context summarization
+    
+13. Agents: long running process known as agent which has capability to query a LLM, connect to external system.
+
+14. Reinforcement learning:
+   learning based on the feedback.
+
+15. Chain of Thoughts:
+    A model should be able to go through the chain of thoughts and deductions
+    where it can be able to solve a unkown questions.
+
+16. Reasoning Model:
+    can be able to solve a problem step by step.
+    AKA LRMs.
+    EX: Deep seek, Open AI.
+
+17. Multi Modal Models:
+    Analyses an video and images.
+    works with any kind of mode input
+
+18. Smaller Language Models:
+    2-300 Millions of parameters present.
+    they are trained on lesser data.. company or task specific
+
+19. Large Language Model:
+    300 Billions of Parameters.. a large neural network.
+
+20. Distillation:
+    input -> LLM -> Output1
+    input -> SLM -> Output2
+    SLM output is mimicing the LLM output. if both outputs does not match
+    if both outputs dies not match.. neec to modify the SLM weights
+    SLM is much more faster than LLM
+
+
+21. Quantizarion:
+    
+ 
